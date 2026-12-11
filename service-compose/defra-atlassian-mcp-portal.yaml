@@ -4,8 +4,7 @@ services:
       target: development
       context: ../repos/defra-atlassian-mcp-portal
     ports:
-      - '3000:3000'
-      - '9229:9229' # node inspector (nodemon runs with --inspect=0.0.0.0)
+      - '127.0.0.1:3000:3000'
     links:
       - "floci:floci"
       - "redis:redis"
