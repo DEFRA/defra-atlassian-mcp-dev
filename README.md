@@ -96,6 +96,12 @@ To start the optional API stub service alongside the main stack:
 docker compose --profile use-stub-api up --build
 ```
 
+To debug the portal on `localhost:9229` (the inspector is only published on loopback, and the portal waits for a debugger to attach):
+
+```bash
+docker compose -f compose.yaml -f compose.debug.yaml up --build
+```
+
 To stop the services:
 
 ```bash
@@ -107,7 +113,7 @@ The services can still be started individually from their own repositories. This
 | Port | Service |
 |------|---------|
 | 3000 | Portal UI |
-| 9229 | Portal Node.js inspector (nodemon debug port) |
+| 9229 | Portal Node.js inspector (`compose.debug.yaml` only, bound to 127.0.0.1) |
 | 8085 | defra-atlassian-mcp server |
 | 8086 | mural-api-stub (only when `--profile use-stub-api` is used) |
 | 4566 | floci (AWS emulator) |
